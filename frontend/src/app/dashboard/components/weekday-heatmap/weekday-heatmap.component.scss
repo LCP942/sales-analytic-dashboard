@@ -1,0 +1,3 @@
+.heatmap__cell {
+  background: rgba(59, 130, 246, calc(0.08 + var(--intensity) * 0.72));
+}

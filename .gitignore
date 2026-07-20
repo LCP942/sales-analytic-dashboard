@@ -1,0 +1,44 @@
+# Ignore everything by default
+*
+.*
+
+# Root files
+!.gitignore
+!.env.example
+!README.md
+!docker-compose.yml
+!docker-compose.prod.yml
+
+# Backend
+!backend/
+!backend/src/
+!backend/src/**
+!backend/pom.xml
+!backend/Dockerfile
+
+# Frontend
+!frontend/
+!frontend/src/
+!frontend/src/**
+!frontend/angular.json
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig.json
+!frontend/tsconfig.app.json
+!frontend/tsconfig.spec.json
+!frontend/Dockerfile
+!frontend/nginx.conf
+!frontend/vercel.json
+!frontend/.env.example
+
+# Docker
+!docker/
+!docker/mysql/
+!docker/mysql/Dockerfile
+!docker/mysql/my.cnf
+!docker/init/
+!docker/init/**
+
+# Docs
+!docs/
+!docs/*.png

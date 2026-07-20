@@ -1,0 +1,114 @@
+@use '@angular/material' as mat;
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+// ─── Material themes ──────────────────────────────────────────
+
+$theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$azure-palette,
+    tertiary: mat.$violet-palette,
+  ),
+  typography: (
+    brand-family: 'Inter, sans-serif',
+    plain-family: 'Inter, sans-serif',
+  ),
+));
+
+$dark-theme: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary: mat.$azure-palette,
+    tertiary: mat.$violet-palette,
+  ),
+  typography: (
+    brand-family: 'Inter, sans-serif',
+    plain-family: 'Inter, sans-serif',
+  ),
+));
+
+html {
+  @include mat.elevation-classes();
+  @include mat.app-background();
+  @include mat.all-component-themes($theme);
+
+  // Override Material 3 pill-shaped buttons to match app design (8px radius)
+  --mat-button-filled-container-shape: 8px;
+  --mat-button-outlined-container-shape: 8px;
+  --mat-button-text-container-shape: 8px;
+  --mat-button-protected-container-shape: 8px;
+  --mat-button-tonal-container-shape: 8px;
+}
+
+html.dark {
+  @include mat.all-component-colors($dark-theme);
+}
+
+// ─── Status color tokens ──────────────────────────────────────
+
+:root {
+  --status-pending-bg: #f1f5f9;    --status-pending-text: #475569;   --status-pending-border: #e2e8f0;
+  --status-confirmed-bg: #eff6ff;  --status-confirmed-text: #1d4ed8; --status-confirmed-border: #bfdbfe;
+  --status-shipped-bg: #fffbeb;    --status-shipped-text: #d97706;   --status-shipped-border: #fde68a;
+  --status-delivered-bg: #f0fdf4;  --status-delivered-text: #16a34a; --status-delivered-border: #bbf7d0;
+  --status-cancelled-bg: #fef2f2;  --status-cancelled-text: #dc2626; --status-cancelled-border: #fecaca;
+}
+
+// ─── Base ─────────────────────────────────────────────────────
+
+body { font-family: 'Inter', sans-serif; font-size: 14px; }
+
+// ─── Reusable component classes ───────────────────────────────
+
+@layer components {
+  // White/dark card with border and shadow — used in all page sections
+  .card {
+    @apply bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm;
+  }
+
+  // Plain HTML input (not Angular Material) — filters, search bars, create forms
+  .app-input {
+    @apply w-full py-2 px-3 border border-slate-200 dark:border-slate-700 rounded-md
+           bg-slate-50 dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100
+           placeholder:text-slate-400 transition-[border-color] duration-[120ms];
+    font-family: inherit;
+    &:focus { outline: 2px solid #3b82f6; outline-offset: 1px; border-color: #3b82f6; }
+    &.ng-invalid.ng-touched { border-color: #ef4444; }
+  }
+}
+
+// ─── Global utilities ─────────────────────────────────────────
+
+// Spin animation applied to mat-icon when loading
+.spin { animation: spin 1s linear infinite; }
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+// Shimmer — used by skeleton-loader component
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+// Angular Material table: hide columns on small screens
+@media (max-width: 639px) {
+  .mat-column-orderDate,
+  .mat-column-customerName { display: none; }
+}
+
+@media (max-width: 599px) {
+  .mat-column-email,
+  .mat-column-lifetimeValue { display: none; }
+}
+
+// Error snackbar override
+.snack-error .mdc-snackbar__surface {
+  background: #dc2626 !important;
+  color: #fff !important;
+}
